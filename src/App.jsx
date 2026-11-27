@@ -19,6 +19,7 @@ import CartPage from '@/modules/marketing/cart/CartPage'
 import CheckoutPage from '@/modules/marketing/checkout/CheckoutPage'
 import TermsPage from '@/modules/marketing/legal/TermsPage'
 import RefundPage from '@/modules/marketing/legal/RefundPage'
+import PrivacyPage from '@/modules/marketing/legal/PrivacyPage'
 
 // Dashboard Module (App/MFI)
 import DashboardLayout from '@/modules/app/dashboard/components/DashboardLayout'
@@ -93,6 +94,8 @@ const GlobalApp = () => {
         } />
         <Route path="/terms-and-conditions" element={<TermsPage />} />
         <Route path="/refund-policy" element={<RefundPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPage />} />
+        <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
         
         {/* Personalized Dashboard Architecture */}
         <Route path="/dashboard" element={
