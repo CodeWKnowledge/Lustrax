@@ -90,9 +90,7 @@ const AuthModal = () => {
               <SignupForm onToggleMode={toggleMode} onComplete={closeAuthModal} />
             )}
             
-            <p className="mt-6 text-[9px] text-gray-400 text-center uppercase tracking-[0.2em]">
-               100% Secure • Authenticated by Supabase
-            </p>
+
           </motion.div>
         </div>
       )}
