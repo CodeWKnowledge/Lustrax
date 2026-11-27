@@ -20,6 +20,7 @@ import CheckoutPage from '@/modules/marketing/checkout/CheckoutPage'
 import TermsPage from '@/modules/marketing/legal/TermsPage'
 import RefundPage from '@/modules/marketing/legal/RefundPage'
 import PrivacyPage from '@/modules/marketing/legal/PrivacyPage'
+import TrackOrderPage from '@/modules/marketing/orders/TrackOrderPage'
 
 // Dashboard Module (App/MFI)
 import DashboardLayout from '@/modules/app/dashboard/components/DashboardLayout'
@@ -87,11 +88,9 @@ const GlobalApp = () => {
         <Route path="/home" element={<LandingPage />} />
         <Route path="/product/:id" element={<ProductDetailsPage />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path="/checkout" element={
-          <ProtectedRoute>
-            <CheckoutPage />
-          </ProtectedRoute>
-        } />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/track" element={<TrackOrderPage />} />
+        <Route path="/track-order" element={<Navigate to="/track" replace />} />
         <Route path="/terms-and-conditions" element={<TermsPage />} />
         <Route path="/refund-policy" element={<RefundPage />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />

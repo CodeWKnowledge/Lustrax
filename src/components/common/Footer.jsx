@@ -65,6 +65,9 @@ const Footer = () => {
                 <Link to="/cart" className="text-[11px] uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-luxury">
                   Shopping Bag
                 </Link>
+                <Link to="/track" className="text-[11px] uppercase tracking-[0.2em] font-medium text-gold hover:text-white transition-luxury">
+                  Track Order
+                </Link>
               </div>
             </div>
 
@@ -73,6 +76,9 @@ const Footer = () => {
                 Customer Care
               </p>
               <div className="flex flex-col space-y-3">
+                <Link to="/privacy-policy" className="text-[11px] uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-luxury">
+                  Privacy Policy
+                </Link>
                 <Link to="/terms-and-conditions" className="text-[11px] uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-luxury">
                   Terms of Service
                 </Link>

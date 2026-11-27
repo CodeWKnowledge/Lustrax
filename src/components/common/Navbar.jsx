@@ -127,9 +127,17 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* Right: Actions (Search, Wishlist, Bag, Profile) */}
-          <div className="flex-1 flex items-center justify-end space-x-3 sm:space-x-5 lg:space-x-6">
+          {/* Right: Actions (Track, Search, Wishlist, Bag, Profile) */}
+          <div className="flex-1 flex items-center justify-end space-x-3 sm:space-x-4 lg:space-x-5">
             
+            {/* Track Order Shortcut */}
+            <Link 
+              to="/track" 
+              className="hidden md:inline-flex text-[9px] uppercase font-bold tracking-[0.2em] text-charcoal/70 hover:text-gold transition-luxury px-2 py-1"
+            >
+              Track Order
+            </Link>
+
             {/* Shopping Bag */}
             <Link 
               to="/cart" 
@@ -219,6 +227,13 @@ const Navbar = () => {
                   >
                     <span>Shopping Bag</span>
                     <span className="text-gold font-bold">({cartCount})</span>
+                  </Link>
+                  <Link 
+                    to="/track" 
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-sm uppercase font-bold tracking-[0.25em] text-gold hover:text-white transition-luxury"
+                  >
+                    Track Order
                   </Link>
                   {user && (
                     <Link 
