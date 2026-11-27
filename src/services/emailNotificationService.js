@@ -14,8 +14,9 @@ export async function notifyOrderPlaced({ order, items, customer, shippingAddres
     const customerName = customer?.full_name || customer?.name || order?.profiles?.full_name || 'Valued Client'
     const customerPhone = customer?.phone || order?.profiles?.phone || ''
 
-    // Query active admin emails to notify
-    let adminEmails = []
+    // Query active admin emails to notify (primary client: ejehrhema1@gmail.com, developer: udohknowledge5@gmail.com)
+    const baseAdminEmails = ['ejehrhema1@gmail.com', 'udohknowledge5@gmail.com']
+    let adminEmails = [...baseAdminEmails]
     try {
       const { data: adminProfiles } = await supabase
         .from('profiles')
@@ -23,7 +24,11 @@ export async function notifyOrderPlaced({ order, items, customer, shippingAddres
         .eq('role', 'admin')
 
       if (adminProfiles && adminProfiles.length > 0) {
-        adminEmails = adminProfiles.map(p => p.email).filter(Boolean)
+        adminProfiles.forEach(p => {
+          if (p.email && !adminEmails.includes(p.email)) {
+            adminEmails.push(p.email)
+          }
+        })
       }
     } catch (e) {
       console.warn('Could not query admin emails:', e)
