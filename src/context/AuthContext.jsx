@@ -69,7 +69,7 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  const signUp = async (email, password, fullName, phone) => {
+  const signUp = async (email, password, fullName, phone = '') => {
     const { data, error } = await supabase.auth.signUp({ 
       email, 
       password,
@@ -83,18 +83,33 @@ export const AuthProvider = ({ children }) => {
     })
 
     if (error) {
-       // Clean up the "messy" password requirement message from Supabase
        if (error.message.includes('Password should contain at least one character')) {
           return { 
             data: null, 
             error: { 
-              message: 'Password must be at least 6 characters and include a mixture of uppercase letters, numbers, and symbols for maximum security.' 
+              message: 'Password must be at least 6 characters.' 
             } 
           }
        }
     }
 
     return { data, error }
+  }
+
+  const signInWithGoogle = async () => {
+    try {
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/`
+        }
+      })
+      if (error) throw error
+      return { data, error: null }
+    } catch (err) {
+      console.error('Google Auth Error:', err)
+      return { data: null, error: err }
+    }
   }
 
   const signOut = () => supabase.auth.signOut()
@@ -112,7 +127,7 @@ export const AuthProvider = ({ children }) => {
   return (
     <AuthContext.Provider value={{ 
       user, profile, loading, 
-      signIn, signUp, signOut, refreshProfile,
+      signIn, signUp, signInWithGoogle, signOut, refreshProfile,
       isAuthModalOpen, openAuthModal, closeAuthModal, authMode
     }}>
       {children}

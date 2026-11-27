@@ -173,10 +173,7 @@ const CartPage = () => {
                 </div>
 
                 <Button 
-                   onClick={() => {
-                     if (!user) openAuthModal()
-                     else navigate('/checkout')
-                   }}
+                   onClick={() => navigate('/checkout')}
                    variant="primary" 
                    size="lg" 
                    className="w-full !bg-obsidian !text-gold hover:!bg-black h-13 text-[10px] uppercase font-bold tracking-[0.25em] transition-luxury"

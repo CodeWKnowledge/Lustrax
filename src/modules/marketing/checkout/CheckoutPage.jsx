@@ -30,6 +30,7 @@ const CheckoutPage = () => {
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     name: profile?.full_name || '',
+    email: user?.email || '',
     phone: profile?.phone || '',
     state: '',
     city: '',
@@ -110,6 +111,12 @@ const CheckoutPage = () => {
        toast.error('Please provide your full legal name (First & Last).')
        return
     }
+
+    const payerEmail = user?.email || formData.email?.trim()
+    if (!payerEmail || !payerEmail.includes('@')) {
+       toast.error('Please provide a valid email address for order notifications.')
+       return
+    }
     
     if (!formData.phone.trim() || formData.phone.length < 10) {
        toast.error('Please provide a valid phone number.')
@@ -143,6 +150,7 @@ const CheckoutPage = () => {
       // Logistics-grade address construction
       const structuredAddress = {
         name: formData.name,
+        email: payerEmail,
         phone: formData.phone,
         state: formData.state,
         city: formData.city,
@@ -158,7 +166,7 @@ const CheckoutPage = () => {
 
       const handler = window.PaystackPop.setup({
         key: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY,
-        email: user.email, 
+        email: payerEmail, 
         amount: Math.round(totalToPay * 100),
         ref: reference,
         callback: function(response) {
@@ -175,17 +183,17 @@ const CheckoutPage = () => {
       async function verifyPaymentOnServer(response, addrMeta) {
         setLoading(true)
         try {
-          const { error: logError } = await supabase.from('payment_reconciliation').insert({
-            reference: response.reference,
-            user_id: user.id,
-            amount: totalToPay,
-            metadata: {
-              items: checkoutItems.map(i => ({ id: i.id, variant_id: i.variant_id, qty: i.quantity })),
-              shipping_details: addrMeta
-            }
-          });
-
-
+          if (user?.id) {
+            await supabase.from('payment_reconciliation').insert({
+              reference: response.reference,
+              user_id: user.id,
+              amount: totalToPay,
+              metadata: {
+                items: checkoutItems.map(i => ({ id: i.id, variant_id: i.variant_id, qty: i.quantity })),
+                shipping_details: addrMeta
+              }
+            }).catch(e => console.warn('Ledger error:', e));
+          }
 
           const verificationResponse = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/verify-payment`, {
             method: 'POST', 
@@ -195,7 +203,8 @@ const CheckoutPage = () => {
             },
             body: JSON.stringify({ 
               reference: response.reference,
-              userId: user.id,
+              userId: user?.id || null,
+              customerEmail: payerEmail,
               cartItems: checkoutItems,
               shippingDetails: addrMeta,
               totalAmount: totalToPay,
@@ -212,7 +221,7 @@ const CheckoutPage = () => {
             setPaymentData({
               order: { id: result.orderId, total_amount: totalToPay, items: checkoutItems },
               transaction: { payment_reference: response.reference, created_at: new Date().toISOString() },
-              user: user, customerName: formData.name, phone: formData.phone
+              user: user || { email: payerEmail }, customerName: formData.name, phone: formData.phone
             })
             setShowSuccess(true)
             clearCart()
@@ -228,7 +237,7 @@ const CheckoutPage = () => {
               },
               items: checkoutItems,
               customer: {
-                email: user?.email,
+                email: payerEmail,
                 full_name: formData.name || profile?.full_name,
                 phone: formData.phone
               },
@@ -321,6 +330,21 @@ const CheckoutPage = () => {
                       autoCorrect="on"
                       autoCapitalize="words"
                       spellCheck="true"
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <label className="text-ui text-gray-400" htmlFor="checkout-email">Email Address (Order Confirmation)</label>
+                    <input 
+                      id="checkout-email"
+                      type="email"
+                      name="email"
+                      value={user ? user.email : formData.email}
+                      disabled={!!user}
+                      onChange={e => setFormData({...formData, email: e.target.value})}
+                      className="w-full bg-transparent border-b border-gray-100 py-3 outline-none focus:border-gold transition-luxury font-medium text-sm placeholder:text-gray-100 font-inter disabled:opacity-60"
+                      placeholder="e.g. name@domain.com"
+                      autoComplete="email"
+                      autoCapitalize="none"
                     />
                   </div>
                   <div className="space-y-3">

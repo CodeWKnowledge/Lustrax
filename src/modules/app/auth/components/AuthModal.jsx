@@ -5,13 +5,13 @@ import { Cancel01Icon } from 'hugeicons-react'
 import Button from '@/components/ui/Button'
 import LoginForm from './LoginForm'
 import SignupForm from './SignupForm'
+import GoogleAuthButton from './GoogleAuthButton'
 
 /**
  * AuthModal Container
- * Manages the high-impact authentication modal state and sub-components.
+ * Clean, lightweight, frictionless modal for customers.
  */
 const AuthModal = () => {
-
   const { isAuthModalOpen, closeAuthModal, authMode } = useAuth()
   const [mode, setMode] = useState(authMode || 'login')
 
@@ -25,40 +25,63 @@ const AuthModal = () => {
     <AnimatePresence>
       {isAuthModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-          {/* Backdrop - High Contrast */}
+          {/* Backdrop */}
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeAuthModal}
-            className="absolute inset-0 bg-black/20 backdrop-blur-md"
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
           />
 
-          
-
-          {/* Modal Content - Ultra Compact */}
+          {/* Modal Card */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.98, y: 5 }}
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: 5 }}
-            transition={{ type: 'spring', damping: 30, stiffness: 400 }}
-            className="relative max-h-[90vh] w-full max-w-[380px] bg-white p-6 lg:p-10 shadow-[0_32px_64px_-15px_rgba(0,0,0,0.5)] border border-gray-100 overflow-y-auto no-scrollbar"
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+            className="relative w-full max-w-[420px] bg-white p-7 sm:p-9 rounded-md shadow-2xl border border-gray-100 overflow-hidden"
           >
             <button 
               onClick={closeAuthModal}
-              className="absolute top-5 right-5 text-gray-300 hover:text-gold transition-all p-1.5"
+              className="absolute top-5 right-5 text-gray-400 hover:text-charcoal transition-all p-1"
+              aria-label="Close"
             >
                <Cancel01Icon size={18} />
             </button>
 
-
             {mode === 'select' ? (
-              <div className="text-center space-y-6 py-8">
-                 <h2 className="text-xl font-normal tracking-[0.4em] text-charcoal uppercase">Welcome</h2>
-                 <p className="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-light">Gain access to the exclusive collection.</p>
-                 <div className="flex flex-col space-y-4 pt-4">
-                    <Button onClick={() => setMode('signup')} variant="gold" className="w-full h-12 text-[10px] tracking-widest shadow-premium-sm">Create Account</Button>
-                    <Button onClick={() => setMode('login')} variant="outline" className="w-full h-12 text-[10px] tracking-widest">Sign In</Button>
+              <div className="text-center space-y-6 py-4">
+                 <div className="space-y-1">
+                   <h2 className="text-2xl font-serif font-bold tracking-wider text-charcoal">LUSTRAX</h2>
+                   <p className="text-[10px] uppercase tracking-[0.25em] text-gold font-semibold">Fine Jewelries</p>
+                 </div>
+                 <p className="text-xs text-gray-500 leading-relaxed max-w-xs mx-auto">
+                   Sign in to track orders, save your wishlist, and enjoy express checkout.
+                 </p>
+
+                 <div className="space-y-3 pt-2">
+                    <GoogleAuthButton onComplete={closeAuthModal} />
+
+                    <div className="flex items-center my-3">
+                      <div className="flex-grow border-t border-gray-100"></div>
+                      <span className="px-3 text-[10px] uppercase tracking-widest text-gray-400 font-medium">or</span>
+                      <div className="flex-grow border-t border-gray-100"></div>
+                    </div>
+
+                    <Button 
+                      onClick={() => setMode('signup')} 
+                      className="w-full h-11 text-[10px] tracking-widest !bg-charcoal text-white hover:!bg-gold transition-luxury"
+                    >
+                      Create Account with Email
+                    </Button>
+                    <Button 
+                      onClick={() => setMode('login')} 
+                      variant="outline" 
+                      className="w-full h-11 text-[10px] tracking-widest border-gray-200 text-charcoal hover:border-charcoal"
+                    >
+                      Sign In to Existing Account
+                    </Button>
                  </div>
               </div>
             ) : mode === 'login' ? (
@@ -67,8 +90,8 @@ const AuthModal = () => {
               <SignupForm onToggleMode={toggleMode} onComplete={closeAuthModal} />
             )}
             
-            <p className="mt-8 text-[7px] text-gray-300 text-center uppercase tracking-[0.4em] italic opacity-30">
-               Secure Payment • Lustrax
+            <p className="mt-6 text-[9px] text-gray-400 text-center uppercase tracking-[0.2em]">
+               100% Secure • Authenticated by Supabase
             </p>
           </motion.div>
         </div>
