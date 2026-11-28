@@ -376,17 +376,14 @@ const ProductDetailsPage = () => {
                   
                   <Button 
                      onClick={() => {
-                       if (!user) openAuthModal()
-                       else {
-                         const cartProduct = {
-                           ...product,
-                           price: selectedVariant?.price_override ?? product.price,
-                           variant_id: selectedVariant ? selectedVariant.id : null,
-                           selected_attributes: selectedAttributes,
-                           stock_quantity: selectedVariant ? selectedVariant.stock_quantity : product.stock_quantity
-                         }
-                         addToCart(cartProduct, quantity)
+                       const cartProduct = {
+                         ...product,
+                         price: selectedVariant?.price_override ?? product.price,
+                         variant_id: selectedVariant ? selectedVariant.id : null,
+                         selected_attributes: selectedAttributes,
+                         stock_quantity: selectedVariant ? selectedVariant.stock_quantity : product.stock_quantity
                        }
+                       addToCart(cartProduct, quantity)
                      }}
                      disabled={(variants.length > 0 && !selectedVariant) || (variants.length > 0 ? selectedVariant?.stock_quantity === 0 : product.stock_quantity === 0)}
                      size="lg" 

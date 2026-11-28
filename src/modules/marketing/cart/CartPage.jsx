@@ -11,7 +11,6 @@ const SHIPPING_POLICY = 'Complimentary'
 
 const CartPage = () => {
   const { cartItems, removeFromCart, updateQuantity, cartTotal } = useCart()
-  const { user, openAuthModal } = useAuth()
   const navigate = useNavigate()
 
   if (cartItems.length === 0) {

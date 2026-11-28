@@ -34,8 +34,7 @@ const ProductCard = ({ product }) => {
   const handleAction = (e, callback) => {
     e.preventDefault()
     e.stopPropagation()
-    if (!user) openAuthModal()
-    else callback()
+    callback()
   }
 
   const isOutOfStock = product.stock_quantity === 0
