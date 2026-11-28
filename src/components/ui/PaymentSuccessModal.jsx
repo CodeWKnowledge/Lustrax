@@ -172,16 +172,26 @@ const PaymentSuccessModal = ({ isOpen, onClose, data }) => {
                   className="w-full h-12 bg-charcoal text-white flex items-center justify-center gap-3 text-ui hover:bg-black transition-luxury active:scale-[0.98] shadow-xl shadow-black/10 group"
                 >
                   <Download01Icon size={16} className="group-hover:-translate-y-0.5 transition-luxury" />
-                  Download Reciept
+                  Download Receipt
+                </button>
+
+                <button 
+                  onClick={() => {
+                    onClose();
+                    navigate(`/track?ref=${encodeURIComponent(transaction.payment_reference || order.id || '')}`);
+                  }}
+                  className="w-full h-10 border border-gold/40 bg-gold/5 text-charcoal flex items-center justify-center gap-2 text-ui !text-[10px] font-bold tracking-widest uppercase hover:bg-gold hover:text-white transition-luxury"
+                >
+                  Track Your Order &rarr;
                 </button>
                 
                 <div className="grid grid-cols-2 gap-3">
                   <button 
-                    onClick={() => { onClose(); navigate('/dashboard'); }}
+                    onClick={() => { onClose(); navigate(user?.id ? '/dashboard' : '/track'); }}
                     className="h-10 border border-neutral-border bg-white text-charcoal flex items-center justify-center gap-2 text-ui !text-[9px] hover:bg-stone/50 transition-luxury"
                   >
                     <DashboardSquare02Icon size={14} />
-                    Dashboard
+                    {user?.id ? 'Dashboard' : 'Order Tracking'}
                   </button>
                   <button 
                     onClick={() => { onClose(); navigate('/'); }}

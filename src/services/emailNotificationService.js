@@ -54,22 +54,6 @@ export async function notifyOrderPlaced({ order, items, customer, shippingAddres
       console.warn('Edge function send-order-notification error:', error)
     }
 
-    // Also record admin in-app notification in notifications table
-    try {
-      const orderRef = (order.payment_reference || order.id || '').toString().slice(0, 10).toUpperCase()
-      const totalFormatted = '₦' + Number(order.total_amount || 0).toLocaleString()
-
-      await supabase.from('notifications').insert([{
-        type: 'order',
-        title: `New Order Placed (#${orderRef})`,
-        message: `${customerName} placed an order for ${totalFormatted}. Status: Confirmed.`,
-        is_read: false,
-        created_at: new Date().toISOString()
-      }])
-    } catch (notifErr) {
-      console.warn('Could not record database notification:', notifErr)
-    }
-
     return { success: true, data }
   } catch (err) {
     console.error('Error sending order placed notification:', err)
